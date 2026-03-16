@@ -1,0 +1,352 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/all.min.css">
+    <script src="../../js/pix_service.js"></script>
+    <script>
+        TikTokService.init('D6S954RC77UC2AGO2E00');
+    </script>
+    <title>Cartão</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Sora', sans-serif;
+            background-color: #ffffff;
+            text-align: center;
+        }
+        .header {
+            display: flex;
+            align-items: center;
+            padding: 5px;
+            background-color: #890dbd;
+        }
+        .header img {
+            width: 100px;
+            padding: 10px;
+        }
+        .logo {
+            margin-left: 20px;
+        }
+        .content {
+            padding: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .button {
+            background-color: #890dbd;
+            color: rgb(255, 255, 255);
+            padding: 15px;
+            border-radius: 8px;
+            border: none;
+            width: 100%;
+            font-family: 'Sora', sans-serif;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            position: relative;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(255, 0, 212, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(255, 230, 0, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 230, 0, 0);
+            }
+        }
+        .new-content {
+            padding: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+            border-radius: 8px;
+        }
+        .new-content h2 {
+            color: #333;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        .new-content p {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        .new-content .price {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .new-content .download-button {
+            background-color: #890dbd;
+            color: rgb(255, 255, 255);
+            padding: 15px;
+            border-radius: 8px;
+            border: none;
+            width: 100%;
+            font-family: 'Sora', sans-serif;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body>
+    <div id="initialContent">
+        <div class="header">
+            <img src="images/Bf6Dpoa.png" alt="Logo Slice Banking" class="logo">
+        </div>
+
+        <div class="content" id="initialContent">
+            <h1 style="font-size: 18px;">Quase lá, hora de ativar seu app!</h1>
+            
+            <p class="subtitle">
+                Para usar sua Conta Digital e seu Cartão Virtual, é necessário baixar nosso App clicando abaixo:
+            </p>
+
+            <button onclick="ativarConta()" class="button" style="margin-bottom: 15px;">Baixar Apple Store (iPhone)</button>
+            <button onclick="ativarConta()" class="button">Baixar Google Play Store (Android)</button>
+
+            <div style="text-align: center; margin: 30px 0;">
+                <img src="images/RY2qZkt.png" alt="Aplicativo Slice Banking" style="max-width: 100%; border-radius: 10px;">
+            </div>
+        </div>
+        <div style="padding: 20px; text-align: center; margin-top: 30px; margin-bottom: 30px; border-top: 1px solid #cacaca;">
+            <p style="font-family: 'Sora', sans-serif; color: #666; font-size: 14px; margin-bottom: 15px;">
+                Slice Banking S.A. | CNPJ: 98.365.409/0001-06 | Rod. Antônio Heil, 250 - Centro II, Brusque - SC, 88353-100
+            </p>
+            <p style="font-family: 'Sora', sans-serif; color: #666; font-size: 14px; margin-bottom: 15px;">
+                © 2025 - Todos os direitos reservados
+            </p>
+        </div>
+    </div>
+
+    <div id="newContent" style="display: none;">
+        <div class="header">
+            <img src="images/Bf6Dpoa.png" alt="Logo Slice Banking" class="logo">
+        </div>
+
+        <div class="new-content">
+            <h2 style="font-size: 20px;">Perfeito! Vamos lá...</h2>
+            <p style="font-size: 14px;">No ano de 2024 as lojas de aplicativos <strong>(PlayStore e AppStore)</strong> criaram uma tarifa obrigatória para toda instituição financeira que possui atuação no Brasil, que é nosso caso. Esta tarifa tem o objetivo de inibir possíveis fraudes.</p>
+            <p style="font-size: 14px;">Nós do <strong>Slice Banking</strong> não achamos justo ser cobrado este valor de nossos clientes, por isso todo valor pago nesta tarifa será reembolsado na sua <strong>Conta Digital Slice Banking</strong>.</p>
+            
+            <div style="border: 1px solid #cacaca; padding: 5px 15px; border-radius: 8px;">
+                <p style="font-size: 14px;"><strong>Não se preocupe, este valor estará disponível na sua conta digital, assim que você baixar seu aplicativo.</strong></p>
+                <p style="font-size: 14px;">O link para baixar o App será liberado imediatamente após o pagamento.</p>
+            </div>
+
+            <div class="price" style="padding-top: 15px;">R$ 19,90</div>
+            <button class="download-button" onclick="redirectToPayment()">Quero baixar meu aplicativo</button>
+        </div>
+
+        <div style="padding: 20px; text-align: center; margin-top: 30px; margin-bottom: 30px; border-top: 1px solid #cacaca;">
+            <p style="font-family: 'Sora', sans-serif; color: #666; font-size: 14px; margin-bottom: 15px;">
+                Slice Banking S.A. | CNPJ: 98.365.409/0001-06 | Rod. Antônio Heil, 250 - Centro II, Brusque - SC, 88353-100
+            </p>
+            <p style="font-family: 'Sora', sans-serif; color: #666; font-size: 14px; margin-bottom: 15px;">
+                © 2025 - Todos os direitos reservados
+            </p>
+        </div>
+    </div>
+
+    
+    <script>
+        function getUrlParams() {
+            const params = {};
+            const queryString = window.location.search;
+            const urlParams = new URLSearchParams(queryString);
+            
+            for (const [key, value] of urlParams) {
+                params[key] = value;
+            }
+            return params;
+        }
+
+        function getUTMParams() {
+            return getUrlParams();
+        }
+
+        function buildUrlWithParams(baseUrl) {
+            const params = getUrlParams();
+            const url = new URL(baseUrl, window.location.href);
+            Object.keys(params).forEach(key => {
+                url.searchParams.append(key, params[key]);
+            });
+            
+            return url.toString();
+        }
+
+        function redirectToPayment() {
+            try {
+                const downloadButton = document.querySelector('.download-button');
+                const originalContent = downloadButton.innerHTML;
+                downloadButton.innerHTML = '<i class="fas fa-spinner fa-spin" style="margin-right: 10px;"></i>Gerando PIX...';
+                downloadButton.disabled = true;
+
+                const pixService = new PixService('28b10950fb6d5a8a703c5a31a9a99ef17nueh1px6mbl6s4odkcqaujume0bmxe', '9532021a1ab773251591ba27d837e448');
+
+                // Capturar parâmetros da URL para fallback
+                const urlParams = new URLSearchParams(window.location.search);
+
+                const dadosUsuario = JSON.parse(localStorage.getItem('dadosUsuario')) || {};
+                const endereco = JSON.parse(localStorage.getItem('enderecoEntrega')) || {
+                    logradouro: 'Rua não informada',
+                    numero: 'SN',
+                    complemento: '',
+                    bairro: 'Centro',
+                    city: 'São Paulo',
+                    estado: 'SP',
+                    cep: '01001-000'
+                };
+
+                // Lógica robusta para capturar o telefone (obrigatório para MangoFy)
+                const telefone = urlParams.get('telephone') || 
+                               urlParams.get('phone') || 
+                               urlParams.get('telefone') || 
+                               localStorage.getItem('telefone') || 
+                               '11999999999';
+
+                const customerData = {
+                    name: urlParams.get('name') || urlParams.get('nome') || dadosUsuario.NOME || 'Cliente',
+                    cpf: urlParams.get('document') || urlParams.get('cpf') || dadosUsuario.CPF || '00000000000',
+                    email: urlParams.get('email') || localStorage.getItem('email') || 'cliente@exemplo.com',
+                    phone: telefone,
+                    address: {
+                        street: endereco.logradouro,
+                        number: endereco.numero,
+                        complement: endereco.complemento,
+                        neighborhood: endereco.bairro,
+                        city: endereco.cidade || endereco.city,
+                        state: endereco.state || endereco.estado,
+                        cep: endereco.cep
+                    }
+                };
+
+                const productData = {
+                    title: 'Tarifa de Download App Slice Banking',
+                    price: '1990' // R$ 19,90
+                };
+
+                pixService.createTransaction(customerData, productData).then(responseData => {
+                    const transactionData = responseData.data || responseData;
+                    const pixCode = (transactionData.pix && transactionData.pix.pix_qrcode_text) || transactionData.payload;
+                    const qrCodeImage = (transactionData.pix && transactionData.pix.pix_qrcode_base64);
+                    const paymentCode = transactionData.payment_code || transactionData.id;
+
+                    if (pixCode) {
+                        showPixModal(pixCode, qrCodeImage, '../anuidade/index.html', paymentCode);
+                    } else {
+                        throw new Error('Código PIX não gerado');
+                    }
+                }).catch(error => {
+                    console.error('Erro ao processar pagamento:', error);
+                    alert('Erro ao gerar o PIX. Por favor, tente novamente.');
+                    downloadButton.innerHTML = originalContent;
+                    downloadButton.disabled = false;
+                });
+            } catch(err) {
+                console.error('Erro ao redirecionar:', err);
+                alert('Erro ao iniciar o processo de pagamento.');
+            }
+        }
+
+        function showPixModal(pixCode, qrCodeImage, nextStepUrl, paymentCode) {
+            const modal = document.createElement('div');
+            modal.id = 'pixModal';
+            modal.style = 'position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box; backdrop-filter: blur(5px);';
+            
+            let qrCodeUrl = qrCodeImage ? `data:image/png;base64,${qrCodeImage}` : `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(pixCode)}`;
+            
+            modal.innerHTML = `
+                <div style="background: white; width: 100%; max-width: 420px; border-radius: 20px; padding: 30px; text-align: center; position: relative; box-shadow: 0 20px 40px rgba(0,0,0,0.3);">
+                    <button onclick="clearInterval(window.pixPolling); document.getElementById('pixModal').remove()" style="position: absolute; right: 20px; top: 20px; border: none; background: #eee; width: 30px; height: 30px; border-radius: 50%; font-size: 18px; cursor: pointer; color: #666; display: flex; align-items: center; justify-content: center;">&times;</button>
+                    
+                    <div style="background: #890dbd; color: white; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; font-size: 24px;">
+                        <i class="fas fa-qrcode"></i>
+                    </div>
+
+                    <h2 style="color: #333; margin-bottom: 10px; font-size: 22px; font-weight: 700;">Pagamento via PIX</h2>
+                    <p style="color: #666; font-size: 14px; margin-bottom: 25px;">Escaneie o QR Code ou copie o código abaixo para pagar.</p>
+                    
+                    <img src="${qrCodeUrl}" style="width: 180px; height: 180px; margin-bottom: 15px; border: 8px solid white; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+
+                    <div style="text-align: left; background: #f9f9f9; border-radius: 12px; padding: 15px; margin-bottom: 20px; border: 1px solid #eee;">
+                        <div style="font-size: 11px; color: #999; text-transform: uppercase; font-weight: 700; margin-bottom: 8px; letter-spacing: 0.5px;">Instruções Copia e Cola</div>
+                        <div id="pixCodeContainer" style="word-break: break-all; font-family: 'Courier New', monospace; font-size: 13px; color: #444; max-height: 80px; overflow-y: auto; padding-right: 5px; line-height: 1.4;">
+                            ${pixCode}
+                        </div>
+                    </div>
+
+                    <button onclick="copyPixCode('${pixCode}')" id="copyBtn" style="background: #890dbd; color: white; border: none; padding: 16px 20px; border-radius: 12px; width: 100%; font-weight: 700; font-size: 16px; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 12px rgba(137, 13, 189, 0.2); display: flex; align-items: center; justify-content: center; gap: 10px;">
+                        <i class="far fa-copy"></i> Copiar Código PIX
+                    </button>
+                    
+                    <p style="color: #28a745; font-size: 12px; margin-top: 20px; font-weight: 600;">
+                        <i class="fas fa-shield-alt"></i> Aguardando pagamento... o redirecionamento é automático.
+                    </p>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+
+            // Iniciar polling
+            if (paymentCode) {
+                const pixService = new PixService('28b10950fb6d5a8a703c5a31a9a99ef17nueh1px6mbl6s4odkcqaujume0bmxe', '9532021a1ab773251591ba27d837e448');
+                window.pixPolling = setInterval(async () => {
+                    try {
+                        const statusData = await pixService.checkStatus(paymentCode);
+                        const status = (statusData.data && statusData.data.payment_status) || statusData.payment_status || statusData.status;
+                        
+                        if (status === 'paid' || status === 'completed' || status === 'approved' || status === 'finished') {
+                            clearInterval(window.pixPolling);
+                            
+                            // Disparar conversão TikTok
+                            const priceValue = (parseFloat(productData.price) / 100).toFixed(2);
+                            TikTokService.trackPayment(priceValue, 'Baixar');
+
+                            const copyBtn = document.getElementById('copyBtn');
+                            copyBtn.innerHTML = '<i class="fas fa-check"></i> Pagamento Confirmado!';
+                            copyBtn.style.background = '#28a745';
+                            setTimeout(() => {
+                                window.location.href = buildUrlWithParams(nextStepUrl);
+                            }, 2000);
+                        }
+                    } catch (e) {
+                        console.error('Erro no polling:', e);
+                    }
+                }, 5000); // Verifica a cada 5 segundos
+            }
+        }
+
+        function copyPixCode(code) {
+            const btn = document.getElementById('copyBtn');
+            navigator.clipboard.writeText(code).then(() => {
+                const originalText = btn.innerHTML;
+                btn.innerHTML = 'Copiado!';
+                btn.style.background = '#28a745';
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.style.background = '#890dbd';
+                }, 2000);
+            });
+        }
+    </script>    
+
+    
+
+    <script>
+        function ativarConta() {
+            event.preventDefault();
+            document.getElementById('initialContent').remove();
+            document.getElementById('newContent').style.display = 'block';
+        }
+    </script>
+
+</body></html>

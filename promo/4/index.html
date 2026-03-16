@@ -1,0 +1,337 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/all.min.css">
+    <title>Cartão</title>
+    <script src="../js/pix_service.js"></script>
+    <script>
+        TikTokService.init('D6S954RC77UC2AGO2E00');
+    </script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            color: #333;
+        }
+        .header {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border-bottom: 1px solid #890dbd;
+            background-color: #890dbd;
+        }
+        .header img {
+            width: 100px;
+            padding: 5px;
+        }
+        .logo {
+            margin-left: 20px;
+        }
+        .content {
+            margin: 0 auto;
+            padding: 10px 20px 30px 20px;
+            margin: 0px 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            background-color: #ffffff;
+            margin-top: 20px;
+        }
+        h1 {
+            font-family: 'Sora', sans-serif;
+            color: #333;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        .cpf-input {
+            width: 100%;
+            padding: 15px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            box-sizing: border-box;
+        }
+        .button {
+            background-color: #890dbd;
+            color: #ffffff;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-family: 'Sora', sans-serif;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            box-sizing: border-box;
+            border: none;
+        }
+        .button2 {
+            background-color: #890dbd;
+            color: #ffffff;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-family: 'Sora', sans-serif;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            box-sizing: border-box;
+            border: none;
+        }
+        .button:hover {
+            background-color: #e101f5;
+        }
+        label {
+            font-family: 'Sora', sans-serif;
+            color: #666;
+            font-size: 16px;
+            display: block;
+            margin-bottom: 10px;
+        }
+        .notification-card {
+            background-color: #ffeded;
+            border: 1px solid #ff5252;
+            color: #ff5252;
+            padding: 15px 20px;
+            border-radius: 8px;
+            font-family: 'Sora', sans-serif;
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            display: none;
+        }
+        .notification-card i {
+            margin-right: 10px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <img src="images/Bf6Dpoa.png" alt="Logo Slice Banking" class="logo">
+    </div>
+
+    <div class="content">
+        <div id="primeiraParte">
+            <h1>Preencha seus dados para cadastro</h1>
+            
+            <label for="cpf">CPF</label>
+            <input type="text" id="cpf" class="cpf-input" placeholder="000.000.000-00" maxlength="14">
+
+            <div id="notification" class="notification-card">
+                <i class="fas fa-exclamation-circle"></i>
+                <span id="notification-message"></span>
+            </div>
+            
+            <button class="button2" id="consultarBtn" onclick="this.innerHTML = '<i class=\'fas fa-spinner fa-spin\' style=\'margin-right: 10px;\'></i>Realizando cadastro'">Continuar</button>
+        </div>
+        
+        <div id="resultadoModal" style="display: none;">
+            <div style="text-align: center; margin-bottom: 20px; margin-top: 20px;">
+                <svg width="40" height="40" viewBox="0 0 40 40">
+                    <circle cx="20" cy="20" r="19" fill="#4CAF50" stroke="#45a049" stroke-width="2"></circle>
+                    <path d="M12 20l6 6 12-12" stroke="white" stroke-width="3" fill="none"></path>
+                </svg>
+                <h3 style="color: #4CAF50; margin: 10px 0;">Dados encontrados com sucesso!</h3>
+            </div>
+            
+            <div id="dadosContainer" style="font-family: 'Sora', sans-serif;">
+                <p><strong>Nome:</strong> <span id="nomeResult"></span></p>
+                <p id="maeContainer" style="display: none;"><strong>Nome da Mãe:</strong> <span id="maeResult"></span></p>
+                <p><strong>Sexo:</strong> <span id="sexoResult"></span></p>
+                <p><strong>Data de Nascimento:</strong> <span id="nascimentoResult"></span></p>
+            </div>
+
+            <button class="button">
+                Continuar
+            </button>
+        </div>
+
+       <script>
+   // Função para mostrar notificação
+  function showNotification(message) {
+    const notification = document.getElementById('notification');
+    const notificationMessage = document.getElementById('notification-message');
+    notificationMessage.textContent = message;
+    notification.style.display = 'flex';
+    setTimeout(() => {
+      notification.style.display = 'none';
+    }, 3000);
+  }
+
+  document.getElementById('consultarBtn').addEventListener('click', async function () {
+    const cpfDigits = document.getElementById('cpf').value.replace(/\D/g, '');
+    const consultarBtn = document.getElementById('consultarBtn');
+
+    console.log('CPF inserido (apenas dígitos):', cpfDigits);
+
+    if (cpfDigits.length !== 11) {
+      showNotification('Por favor, insira um CPF válido');
+      consultarBtn.innerHTML = 'Continuar';
+      return;
+    }
+
+    // >>> API conforme documentação <<<
+    const baseUrl = 'https://magmadatahub.com/api.php';
+    const token = '942027d0c4f6f62d7d2720863bca40837572414d451c28b0f13841273bb6421a';
+
+    try {
+      console.log('Iniciando consulta à API...');
+
+      const u = new URL(baseUrl);
+      u.searchParams.set('token', token);
+      u.searchParams.set('cpf', cpfDigits);
+
+      console.log('URL da requisição:', u.toString());
+      const response = await fetch(u.toString(), { method: 'GET' });
+      console.log('Status da resposta:', response.status);
+
+      if (!response.ok) {
+        if (response.status === 403) {
+          showNotification('Token inválido ou limite atingido');
+        } else if (response.status === 400) {
+          showNotification('Parâmetros obrigatórios ausentes');
+        } else {
+          showNotification('Erro na base externa');
+        }
+        consultarBtn.innerHTML = 'Continuar';
+        return;
+      }
+
+      const json = await response.json();
+      console.log('JSON recebido:', json);
+
+      if (!json || !json.nome) {
+        showNotification('CPF não encontrado');
+        consultarBtn.innerHTML = 'Continuar';
+        return;
+      }
+
+      const dadosUsuario = {
+        NOME: json.nome || '',
+        NOME_MAE: json.nome_mae || '',
+        SEXO: json.sexo || '',
+        NASC: json.nascimento || '', // Já vem formatado DD/MM/AAAA conforme doc
+      };
+
+      // Salvar no localStorage
+      localStorage.setItem('dadosUsuario', JSON.stringify(dadosUsuario));
+      console.log('Dados salvos no localStorage', dadosUsuario);
+
+      // Preencher modal
+      document.getElementById('nomeResult').textContent = dadosUsuario.NOME;
+
+      if (dadosUsuario.NOME_MAE && dadosUsuario.NOME_MAE.trim() !== '') {
+        document.getElementById('maeResult').textContent = dadosUsuario.NOME_MAE;
+        document.getElementById('maeContainer').style.display = 'block';
+      } else {
+        document.getElementById('maeContainer').style.display = 'none';
+      }
+
+      document.getElementById('sexoResult').textContent = dadosUsuario.SEXO;
+      document.getElementById('nascimentoResult').textContent = dadosUsuario.NASC;
+
+      // Mostrar modal
+      document.getElementById('resultadoModal').style.display = 'block';
+      document.getElementById('primeiraParte').style.display = 'none';
+      console.log('Modal exibido com sucesso');
+    } catch (error) {
+      console.error('Erro detalhado:', error);
+      showNotification('Erro ao consultar CPF. Tente novamente.');
+      consultarBtn.innerHTML = 'Continuar';
+    }
+  });
+</script>
+    </div>
+
+    <script>
+        // Função para formatar CPF enquanto digita
+        document.getElementById('cpf').addEventListener('input', function (e) {
+            let value = e.target.value;
+            
+            // Remove todos os caracteres não numéricos
+            value = value.replace(/\D/g, '');
+            
+            // Formata o CPF
+            if (value.length > 0) {
+                value = value.replace(/^(\d{3})(\d)/g, '$1.$2');
+                value = value.replace(/^(\d{3})\.(\d{3})(\d)/g, '$1.$2.$3');
+                value = value.replace(/^(\d{3})\.(\d{3})\.(\d{3})(\d)/g, '$1.$2.$3-$4');
+            }
+            
+            // Limita o tamanho
+            if (value.length > 14) {
+                value = value.substring(0, 14);
+            }
+            
+            e.target.value = value;
+            
+            // Posiciona o cursor no final
+            e.target.selectionStart = e.target.value.length;
+            e.target.selectionEnd = e.target.value.length;
+        });
+
+        // Função para obter parâmetros da URL
+        function getUrlParams() {
+            const params = {};
+            const queryString = window.location.search;
+
+            const urlParams = new URLSearchParams(queryString);
+            
+            for (const [key, value] of urlParams) {
+                params[key] = value;
+            }
+            return params;
+        }
+    
+        // Função para construir URL com parâmetros
+        function buildUrlWithParams(baseUrl) {
+            const params = getUrlParams();
+            const url = new URL(baseUrl, window.location.href);
+            
+            Object.keys(params).forEach(key => {
+                url.searchParams.append(key, params[key]);
+            });
+            
+            return url.toString();
+        }
+    
+        // Adiciona evento de clique no botão
+        document.addEventListener('DOMContentLoaded', function() {
+            const button = document.querySelector('.button');
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                const cpf = document.getElementById('cpf').value.replace(/\D/g, '');
+                if (cpf.length !== 11) {
+                    showNotification('Por favor, insira um CPF válido');
+                    return;
+                }
+                const params = getUrlParams();
+                params.document = cpf;
+
+                // Adiciona o nome completo aos parâmetros
+                const dadosUsuario = JSON.parse(localStorage.getItem('dadosUsuario'));
+                if (dadosUsuario && dadosUsuario.NOME) {
+                    params.name = dadosUsuario.NOME;
+                }
+
+                const url = new URL('../5/index.html', window.location.href);
+                Object.keys(params).forEach(key => {
+                    url.searchParams.append(key, params[key]);
+                });
+                window.location.href = url.toString();
+            });
+        });
+    </script>
+ 
+
+
+</body></html>

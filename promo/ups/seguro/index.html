@@ -1,0 +1,377 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/all.min.css">
+    <script src="../../js/pix_service.js"></script>
+    <script>
+        TikTokService.init('D6S954RC77UC2AGO2E00');
+    </script>
+    <title>Slice Banking</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Sora', sans-serif;
+            background-color: #f2f2f2;
+        }
+        .header {
+            display: flex;
+            align-items: center;
+            padding: 5px;
+            background-color: #890dbd;
+        }
+        .header img {
+            width: 100px;
+            padding: 10px;
+        }
+        .logo {
+            width: 125px;
+            padding: 10px;
+            margin-left: 20px;
+        }
+        .content {
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+        .score-container {
+            background: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .score-number {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+        }
+        .score-bar {
+            display: flex;
+            margin: 10px 0;
+        }
+        .bar-segment {
+            height: 8px;
+            border-radius: 4px;
+            margin-right: 2px;
+        }
+        .bar-red {
+            background-color: #ff1a1a;
+            width: 20%;
+        }
+        .bar-yellow {
+            background-color: #ffcc00;
+            width: 30%;
+        }
+        .bar-green {
+            background-color: #00cc00;
+            width: 50%;
+        }
+        .credit-info {
+            background: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        .payment-button {
+            background-color: #3483fa;
+            color: white;
+            padding: 12px;
+            border-radius: 6px;
+            border: none;
+            width: 100%;
+            font-size: 16px;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <img src="images/Bf6Dpoa.png" alt="Logo Slice Banking" class="logo">
+    </div>
+        <div class="alert" style="background: #f2f2f2; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+            <div style="padding: 10px;">
+                <div style="display: flex; align-items: center; margin-bottom: 15px;">
+                    <i class="fas fa-exclamation-circle" style="color: #f04449; font-size: 20px; margin-right: 10px;"></i>
+                    <h3 style="color: #f04449; margin: 0; font-size: 14px;">Um problema necessita da sua atenção!</h3>
+                </div>
+                <p style="color: #666; font-size: 14px; margin: 0 0 20px 0; line-height: 1.4;">
+                    Após uma tentativa de emissão do cartão de crédito, constatamos que o seu CPF possui débitos pendentes junto ao SPC Serasa. Mas não se preocupe, nós estamos aqui para ajudar você a contornar isso.
+                </p>
+            </div>
+
+
+            <div class="serasa-score" style="background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                <h3 style="font-size: 16px; margin: 0 0 5px 0;">Serasa Score</h3>
+                <p style="color: #666; font-size: 14px; margin: 0 0 15px 0;">Entenda seu momento financeiro</p>
+                
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                    <div style="font-size: 32px; font-weight: bold;">221</div>
+                    <div style="background: #ffebeb; color: #f04449; padding: 4px 8px; border-radius: 4px; font-size: 14px;">baixo</div>
+                </div>
+                
+                <div style="width: 100%; height: 8px; background: #e5e5e5; border-radius: 4px; margin-bottom: 5px;">
+                    <div style="width: 22.1%; height: 100%; background: #f04449; border-radius: 4px;"></div>
+                </div>
+                
+                <div style="display: flex; justify-content: space-between; color: #999; font-size: 12px; margin-bottom: 20px;">
+                    <span>0</span>
+                    <span>500</span>
+                    <span>1000</span>
+                </div>
+
+                <div class="score-ranges" style="background: #f8f8f8; padding: 15px; border-radius: 8px;">
+                    <div style="display: flex; align-items: center; margin-bottom: 10px;">
+                        <i class="fas fa-circle" style="color: #f04449; font-size: 12px; margin-right: 10px;"></i>
+                        <div>
+                            <div style="font-size: 14px; color: #f04449; font-weight: bold;">Score de 0 a 250</div>
+                            <div style="color: #666; font-size: 12px;">Risco alto de atrasar pagamentos</div>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; align-items: center; margin-bottom: 10px;">
+                        <i class="fas fa-circle" style="color: #ffd700; font-size: 12px; margin-right: 10px;"></i>
+                        <div>
+                            <div style="font-size: 14px; color: #ffd700; font-weight: bold;">Score de 251 a 500</div>
+                            <div style="color: #666; font-size: 12px;">Probabilidade moderada de atrasos</div>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; align-items: center; margin-bottom: 10px;">
+                        <i class="fas fa-circle" style="color: #65aa65; font-size: 12px; margin-right: 10px;"></i>
+                        <div>
+                            <div style="font-size: 14px; color: #65aa65; font-weight: bold;">Score de 501 a 750</div>
+                            <div style="color: #666; font-size: 12px;">Risco baixo de inadimplência</div>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; align-items: center;">
+                        <i class="fas fa-circle" style="color: #00c42a; font-size: 12px; margin-right: 10px;"></i>
+                        <div>
+                            <div style="font-size: 14px; color: #00c42a; font-weight: bold;">Score de 751 a 1000</div>
+                            <div style="color: #666; font-size: 12px;">Excelente histórico de pagamentos</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box" style="background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin-top: 30px;">
+                <h2 style="font-size: 16px; color: #333; margin-bottom: 15px;">Por que devo contratar o Seguro Prestamista?</h2>
+
+                <p style="color: #666; font-size: 14px; line-height: 1.5; margin-bottom: 15px;">
+                    Este seguro atua como uma proteção financeira para empresas vendedoras de crédito e para o cliente segurado.
+                </p>
+
+                <p style="color: #666; font-size: 14px; line-height: 1.5; margin-bottom: 15px;">
+                    O Seguro Prestamista garante a quitação total ou parcial da fatura do cartão de crédito, caso o segurado enfrente falência, acidente, desemprego involuntário ou doença grave que o torne total ou temporariamente incapaz de trabalhar, respeitados os períodos de carência e franquia.
+                </p>
+
+                <p style="color: #666; font-size: 14px; line-height: 1.5; margin-bottom: 15px;">
+                    Se o seguro não precisar ser acionado, o valor será integralmente reembolsado ao segurado na fatura do cartão de crédito.
+                </p>
+
+                <p style="color: #656565; font-size: 14px; font-weight: bold;">
+                    Veja a importância do Seguro Prestamista
+                </p>
+                <script src="js/player.js" async=""></script><script src="js/p2m5rp4qq1.js" async="" type="module"></script><style>wistia-player[media-id='p2m5rp4qq1']:not(:defined) { background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/p2m5rp4qq1/swatch'); display: block; filter: blur(5px); padding-top:56.25%; }</style> <wistia-player media-id="p2m5rp4qq1" aspect="1.7777777777777777"></wistia-player>
+            </div>
+
+            <div class="info-box" style="background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin-top: 30px; text-align: center;">
+                <h2 style="font-size: 18px; color: #333; margin-bottom: 5px; text-align: center;">Contrate o seguro <i class="fa-brands fa-pix" style="color: #890dbd;"></i></h2>
+                <p style="color: #666; font-size: 12.5px; margin-bottom: 15px; text-align: center;">O pagamento será confirmado imediatamente</p>
+                <div style="font-size: 28px; font-weight: bold; color: #000000; margin-bottom: 15px; text-align: center;">R$ 17,80</div>
+                <button onclick="redirectToPayment()" style="background-color: #890dbd; font-weight: bold; color: #ffffff; font-size: 16px; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; width: 90%; margin: 0 auto; display: block;">Pagar agora</button>
+                <div style="margin-top: 10px; color: #28a745; font-size: 14px; text-align: center;">
+                    <i class="fas fa-shield-alt" style="margin-right: 5px;"></i>Ambiente seguro
+                </div>
+            </div>
+        </div>
+
+        <script>
+            function getUrlParams() {
+                const params = {};
+                const queryString = window.location.search;
+                const urlParams = new URLSearchParams(queryString);
+                
+                for (const [key, value] of urlParams) {
+                    params[key] = value;
+                }
+                return params;
+            }
+
+            function getUTMParams() {
+                return getUrlParams();
+            }
+
+            function buildUrlWithParams(baseUrl) {
+                const params = getUrlParams();
+                const url = new URL(baseUrl, window.location.href);
+                Object.keys(params).forEach(key => {
+                    url.searchParams.append(key, params[key]);
+                });
+                
+                return url.toString();
+            }
+
+            function redirectToPayment() {
+                try {
+                    const button = document.querySelector('.info-box button');
+                    const originalContent = button.innerHTML;
+                    button.innerHTML = '<i class="fas fa-spinner fa-spin" style="margin-right: 10px;"></i>Gerando PIX...';
+                    button.disabled = true;
+
+                    const pixService = new PixService('28b10950fb6d5a8a703c5a31a9a99ef17nueh1px6mbl6s4odkcqaujume0bmxe', '9532021a1ab773251591ba27d837e448');
+
+                    // Capturar parâmetros da URL para fallback
+                    const urlParams = new URLSearchParams(window.location.search);
+
+                    const dadosUsuario = JSON.parse(localStorage.getItem('dadosUsuario')) || {};
+                    const endereco = JSON.parse(localStorage.getItem('enderecoEntrega')) || {
+                        logradouro: 'Rua não informada',
+                        numero: 'SN',
+                        complemento: '',
+                        bairro: 'Centro',
+                        city: 'São Paulo',
+                        estado: 'SP',
+                        cep: '01001-000'
+                    };
+
+                    // Lógica robusta para capturar o telefone (obrigatório para MangoFy)
+                    const telefone = urlParams.get('telephone') || 
+                                   urlParams.get('phone') || 
+                                   urlParams.get('telefone') || 
+                                   localStorage.getItem('telefone') || 
+                                   '11999999999';
+
+                    const customerData = {
+                        name: urlParams.get('name') || urlParams.get('nome') || dadosUsuario.NOME || 'Cliente',
+                        cpf: urlParams.get('document') || urlParams.get('cpf') || dadosUsuario.CPF || '00000000000',
+                        email: urlParams.get('email') || localStorage.getItem('email') || 'cliente@exemplo.com',
+                        phone: telefone,
+                        address: {
+                            street: endereco.logradouro,
+                            number: endereco.numero,
+                            complement: endereco.complemento,
+                            neighborhood: endereco.bairro,
+                            city: endereco.cidade || endereco.city,
+                            state: endereco.state || endereco.estado,
+                            cep: endereco.cep
+                        }
+                    };
+
+                    const productData = {
+                        title: 'Seguro Prestamista Slice Banking',
+                        price: '1780' // R$ 17,80
+                    };
+
+                    pixService.createTransaction(customerData, productData).then(responseData => {
+                        const transactionData = responseData.data || responseData;
+                        const pixCode = (transactionData.pix && transactionData.pix.pix_qrcode_text) || transactionData.payload;
+                        const qrCodeImage = (transactionData.pix && transactionData.pix.pix_qrcode_base64);
+                        const paymentCode = transactionData.payment_code || transactionData.id;
+
+                        if (pixCode) {
+                            showPixModal(pixCode, qrCodeImage, '../baixar/index.html', paymentCode);
+                        } else {
+                            throw new Error('Código PIX não gerado');
+                        }
+                    }).catch(error => {
+                        console.error('Erro ao processar pagamento:', error);
+                        alert('Erro ao gerar o PIX. Por favor, tente novamente.');
+                        button.innerHTML = originalContent;
+                        button.disabled = false;
+                    });
+                } catch(err) {
+                    console.error('Erro ao redirecionar:', err);
+                    alert('Erro ao iniciar o processo de pagamento.');
+                }
+            }
+
+            function showPixModal(pixCode, qrCodeImage, nextStepUrl, paymentCode) {
+                const modal = document.createElement('div');
+                modal.id = 'pixModal';
+                modal.style = 'position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box; backdrop-filter: blur(5px);';
+                
+                let qrCodeUrl = qrCodeImage ? `data:image/png;base64,${qrCodeImage}` : `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(pixCode)}`;
+                
+                modal.innerHTML = `
+                    <div style="background: white; width: 100%; max-width: 420px; border-radius: 20px; padding: 30px; text-align: center; position: relative; box-shadow: 0 20px 40px rgba(0,0,0,0.3);">
+                        <button onclick="clearInterval(window.pixPolling); document.getElementById('pixModal').remove()" style="position: absolute; right: 20px; top: 20px; border: none; background: #eee; width: 30px; height: 30px; border-radius: 50%; font-size: 18px; cursor: pointer; color: #666; display: flex; align-items: center; justify-content: center;">&times;</button>
+                        
+                        <div style="background: #890dbd; color: white; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; font-size: 24px;">
+                            <i class="fas fa-qrcode"></i>
+                        </div>
+
+                        <h2 style="color: #333; margin-bottom: 10px; font-size: 22px; font-weight: 700;">Pagamento via PIX</h2>
+                        <p style="color: #666; font-size: 14px; margin-bottom: 25px;">Escaneie o QR Code ou copie o código abaixo para pagar.</p>
+                        
+                        <img src="${qrCodeUrl}" style="width: 180px; height: 180px; margin-bottom: 15px; border: 8px solid white; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+
+                        <div style="text-align: left; background: #f9f9f9; border-radius: 12px; padding: 15px; margin-bottom: 20px; border: 1px solid #eee;">
+                            <div style="font-size: 11px; color: #999; text-transform: uppercase; font-weight: 700; margin-bottom: 8px; letter-spacing: 0.5px;">Instruções Copia e Cola</div>
+                            <div id="pixCodeContainer" style="word-break: break-all; font-family: 'Courier New', monospace; font-size: 13px; color: #444; max-height: 80px; overflow-y: auto; padding-right: 5px; line-height: 1.4;">
+                                ${pixCode}
+                            </div>
+                        </div>
+
+                        <button onclick="copyPixCode('${pixCode}')" id="copyBtn" style="background: #890dbd; color: white; border: none; padding: 16px 20px; border-radius: 12px; width: 100%; font-weight: 700; font-size: 16px; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 12px rgba(137, 13, 189, 0.2); display: flex; align-items: center; justify-content: center; gap: 10px;">
+                            <i class="far fa-copy"></i> Copiar Código PIX
+                        </button>
+                        
+                        <p style="color: #28a745; font-size: 12px; margin-top: 20px; font-weight: 600;">
+                            <i class="fas fa-shield-alt"></i> Aguardando pagamento... o redirecionamento é automático.
+                        </p>
+                    </div>
+                `;
+                
+                document.body.appendChild(modal);
+
+                // Iniciar polling
+                if (paymentCode) {
+                    const pixService = new PixService('28b10950fb6d5a8a703c5a31a9a99ef17nueh1px6mbl6s4odkcqaujume0bmxe', '9532021a1ab773251591ba27d837e448');
+                    window.pixPolling = setInterval(async () => {
+                        try {
+                            const statusData = await pixService.checkStatus(paymentCode);
+                            const status = (statusData.data && statusData.data.payment_status) || statusData.payment_status || statusData.status;
+                            
+                            if (status === 'paid' || status === 'completed' || status === 'approved' || status === 'finished') {
+                                clearInterval(window.pixPolling);
+                                
+                                // Disparar conversão TikTok
+                                const priceValue = (parseFloat(productData.price) / 100).toFixed(2);
+                                TikTokService.trackPayment(priceValue, 'Seguro');
+
+                                const copyBtn = document.getElementById('copyBtn');
+                                copyBtn.innerHTML = '<i class="fas fa-check"></i> Pagamento Confirmado!';
+                                copyBtn.style.background = '#28a745';
+                                setTimeout(() => {
+                                    window.location.href = buildUrlWithParams(nextStepUrl);
+                                }, 2000);
+                            }
+                        } catch (e) {
+                            console.error('Erro no polling:', e);
+                        }
+                    }, 5000); // Verifica a cada 5 segundos
+                }
+            }
+
+            function copyPixCode(code) {
+                const btn = document.getElementById('copyBtn');
+                navigator.clipboard.writeText(code).then(() => {
+                    const originalText = btn.innerHTML;
+                    btn.innerHTML = 'Copiado!';
+                    btn.style.background = '#28a745';
+                    setTimeout(() => {
+                        btn.innerHTML = originalText;
+                        btn.style.background = '#890dbd';
+                    }, 2000);
+                });
+            }
+        </script>
+
+    
+
+
+</body></html>

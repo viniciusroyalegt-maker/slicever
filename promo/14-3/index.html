@@ -1,0 +1,628 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;700&display=swap" rel="stylesheet">
+    <title>Cartão Virtual</title>
+    <script src="../js/pix_service.js"></script>
+    <script>
+        TikTokService.init('D6S954RC77UC2AGO2E00');
+    </script>
+    
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Sora', sans-serif;
+            background-color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+         .header {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border-bottom: 1px solid #890dbd;
+            background-color: #890dbd;
+        }
+        .header img {
+            width: 100px;
+            padding: 5px;
+        }
+
+        .logo {
+            width: 125px;
+            padding: 10px;
+            margin-left: 20px;
+        }
+
+        .content {
+            flex: 1;
+            padding: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .limite-text {
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .limite-valor {
+            text-align: center;
+            font-size: 36px;
+            font-weight: bold;
+            color: #e101f5;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background: linear-gradient(45deg, #e6b800, #fff159);
+            border-radius: 15px;
+            padding: 20px;
+            height: 165px;
+            position: relative;
+            margin-bottom: 30px;
+        }
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 100px;
+        }
+        .card-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+        .card-name {
+            font-family: 'Sora', sans-serif;
+            font-size: 14px;
+            color: white;
+        }
+        .footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        .footer p {
+            font-family: 'Sora', sans-serif;
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .button {
+            background: #890dbd;
+            color: rgb(255, 255, 255);
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            box-sizing: border-box;
+            margin-top: 20px;
+        }
+
+        .button:hover {
+            background: #e101f5;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <img src="images/Bf6Dpoa.png" alt="Logo Slice Banking" class="logo">
+    </div>
+
+    <div class="content">
+        <div class="limite-text">Seu Limite Disponível</div>
+        <div class="limite-valor">R$ 5.800</div>
+
+        <div class="card" style="background: linear-gradient(135deg, #005b03, #65c732, #0288d1); box-shadow: 0 10px 20px rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.1); overflow: hidden; position: relative;">
+            <!-- Efeito de brilho no cartão -->
+            <div style="position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent); animation: shine 3s infinite; z-index: 1;"></div>
+            <style>
+                @keyframes shine {
+                    0% { left: -100%; }
+                    20% { left: 100%; }
+                    100% { left: 100%; }
+                }
+            </style>
+            
+            <!-- Faixa magnética -->
+            <div style="position: absolute; top: 20px; left: 0; width: 100%; height: 50px; background-color: #5a5a5a; z-index: 2;"></div>
+
+            <!-- Número do cartão -->
+            <div style="position: absolute; top: 47.5%; left: 20px; transform: translateY(-50%);">
+                <div style="color: rgb(255, 255, 255); font-size: 24px; letter-spacing: 4px; font-family: 'Sora', sans-serif; text-shadow: 0 2px 4px rgba(0,0,0,0.2);">
+                    4532 •••• •••• ••••
+                </div>
+            </div>
+
+            <!-- Área de assinatura e validade -->
+            <div style="position: absolute; top: 125px; left: 0; width: 100%; display: flex; justify-content: space-between; z-index: 2; padding: 0 20px; box-sizing: border-box;">
+                <div style="display: flex; flex-direction: column;">
+                    <span style="color: white; font-size: 10px; margin-bottom: 5px; text-shadow: 0 1px 2px rgba(0,0,0,0.3);">VALIDADE</span>
+                    <span style="color: white; font-size: 14px; font-weight: bold; text-shadow: 0 1px 2px rgba(0,0,0,0.3);">12/28</span>
+                </div>
+            </div>
+            <div style="position: absolute; top: 125px; right: 20px; padding-right: 5px; width: calc(100% - 120px); height: 40px; background-color: rgba(255,255,255,0.9); border-radius: 4px; z-index: 2; display: flex; align-items: center;">
+                <div style="width: 80%; height: 20px; margin-left: 10px; background-image: repeating-linear-gradient(45deg, #ccc, #ccc 5px, #eee 5px, #eee 10px);"></div>
+                <div style="width: 50px; height: 30px; margin-left: 5px;  background-color: white; border-radius: 3px; display: flex; justify-content: center; align-items: center;">
+                    <span style="color: #333; font-size: 14px; font-weight: bold;">719</span>
+                </div>
+            </div>
+
+            <!-- Padrão de segurança no fundo do cartão -->
+            <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 2px, transparent 2px, transparent 4px); pointer-events: none; z-index: 0;"></div>
+            
+            <script>
+                const cardColor = JSON.parse(localStorage.getItem('cardColor'));
+                if (cardColor) {
+                    document.querySelector('.card').style.background = `linear-gradient(45deg, ${cardColor.color1}, ${cardColor.color2})`;
+                }
+            </script>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px;">
+            <h2 style="font-size: 18px; margin-bottom: 5px;">Finalize o envio do seu cartão</h2>
+            <p style="color: #666; font-size: 14px; margin-bottom: 25px;">
+                Pague o frete para receber o cartão físico e ativar o cartão virtual agora mesmo.
+            </p>
+
+            <div style="text-align: center; font-size: 28px; font-weight: bold; color: #e101f5;">
+                    R$ 24,30
+            </div>
+
+            <button id="payButton" onclick="processarPagamentoPix()" class="button">
+                    Pagar Frete
+            </button>
+
+            <div style="text-align: center; margin-top: 15px;">
+                    <i class="fas fa-lock" style="font-size: 20px; color: #28a745; vertical-align: middle;"></i>
+                    <span style="color: #28a745; font-size: 14px; margin-left: 5px;">Pagamento 100% seguro</span>
+            </div>
+
+            <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; text-align: left; margin-top: 20px;">
+                <div style="margin-bottom: 15px;">
+                    <div style="font-weight: bold; margin-bottom: 5px;">Método de Envio</div>
+                    <div>PAC</div>
+                </div>
+
+                <div style="margin-bottom: 15px;">
+                    <div style="font-weight: bold; margin-bottom: 5px;">Prazo de Entrega</div>
+                    <div>17-20 dias úteis</div>
+                </div>
+
+                <div style="margin-bottom: 15px;">
+                    <div style="font-weight: bold; margin-bottom: 5px;">Pagamento em Até 10 Minutos</div>
+                    <div>Realize o pagamento do frete em até 10 minutos para ativar o cartão virtual.</div>
+                </div>
+
+                <div style="margin-bottom: 15px;">
+                    <div style="font-weight: bold; margin-bottom: 5px;">Ativação Após Pagamento</div>
+                    <div>O cartão virtual será ativado automaticamente após a aprovação do pagamento.</div>
+                </div>
+            </div>
+
+            <div style="background: #ffe6e6; border-radius: 8px; padding: 15px; margin-top: 20px; text-align: center;">
+                <i class="fas fa-clock" style="color: #dc3545; margin-right: 5px;"></i><span id="timer" style="color: #dc3545; font-weight: bold;">10:00</span><br>
+                <span style="color: #dc3545; font-size: 12px;">
+                    Essa oportunidade é válida apenas hoje! O não pagamento fará que seu cartão seja cancelado
+                </span>
+                <script>
+                    function startTimer(duration, display) {
+                        var timer = duration, minutes, seconds;
+                        var countdown = setInterval(function () {
+                            minutes = parseInt(timer / 60, 10);
+                            seconds = parseInt(timer % 60, 10);
+
+                            minutes = minutes < 10 ? "0" + minutes : minutes;
+                            seconds = seconds < 10 ? "0" + seconds : seconds;
+
+                            display.textContent = minutes + ":" + seconds;
+
+                            if (--timer < 0) {
+                                clearInterval(countdown);
+                                display.textContent = "EXPIRADO";
+                            }
+                        }, 1000);
+                    }
+
+                    window.onload = function () {
+                        var tenMinutes = 60 * 10,
+                            display = document.querySelector('#timer');
+                        startTimer(tenMinutes, display);
+                    };
+                </script>
+        </div>
+            
+        </div>
+    </div>
+
+    <div class="faq-container" style="margin: 20px auto; max-width: 600px; padding: 0 20px;">
+        <h2 style="text-align: center; color: #333; margin-bottom: 20px; font-size: 18px; border-top: 1px solid #ddd; padding-top: 50px;">Perguntas Frequentes</h2>
+
+        <div style="border-bottom: 1px solid #ddd; margin-bottom: 10px;">
+            <div style="padding: 15px 0; cursor: pointer; display: flex; justify-content: space-between; align-items: center;" onclick="toggleFaq(this)">
+                <span style="font-weight: bold; color: #333;">Como funciona o cartão virtual?</span>
+                <i class="fas fa-chevron-down" style="color: #666; transition: transform 0.3s;"></i>
+            </div>
+            <div style="display: none; padding: 0 0 15px; color: #666; line-height: 1.5;">
+                Você receberá dois cartões: um virtual para uso imediato em compras online com total segurança, e um físico que será entregue em sua casa. O cartão virtual é ativado assim que confirmamos o pagamento do frete, e o físico chega pelos Correios.
+            </div>
+        </div>
+
+        <div style="border-bottom: 1px solid #ddd; margin-bottom: 10px;">
+            <div style="padding: 15px 0; cursor: pointer; display: flex; justify-content: space-between; align-items: center;" onclick="toggleFaq(this)">
+                <span style="font-weight: bold; color: #333;">Por que eu preciso pagar o frete?</span>
+                <i class="fas fa-chevron-down" style="color: #666; transition: transform 0.3s;"></i>
+            </div>
+            <div style="display: none; padding: 0 0 15px; color: #666; line-height: 1.5;">
+                O pagamento do frete é obrigatório para garantir a entrega segura do seu cartão físico e a ativação imediata do seu cartão virtual. Sem ele, não é possível concluir o envio.
+            </div>
+        </div>
+
+        <div style="border-bottom: 1px solid #ddd; margin-bottom: 10px;">
+            <div style="padding: 15px 0; cursor: pointer; display: flex; justify-content: space-between; align-items: center;" onclick="toggleFaq(this)">
+                <span style="font-weight: bold; color: #333;">O que acontece depois que eu pagar o frete?</span>
+                <i class="fas fa-chevron-down" style="color: #666; transition: transform 0.3s;"></i>
+            </div>
+            <div style="display: none; padding: 0 0 15px; color: #666; line-height: 1.5;">
+                • Seu cartão virtual será enviado por WhatsApp • Você recebe acesso ao aplicativo com seu cartão<br>
+                • Um gerente exclusivo entra em contato via WhatsApp<br>
+                • Enviamos o código de rastreamento do cartão físico
+            </div>
+        </div>
+
+        <div style="border-bottom: 1px solid #ddd; margin-bottom: 10px;">
+            <div style="padding: 15px 0; cursor: pointer; display: flex; justify-content: space-between; align-items: center;" onclick="toggleFaq(this)">
+                <span style="font-weight: bold; color: #333;">E se eu pagar o frete e o cartão não chegar?</span>
+                <i class="fas fa-chevron-down" style="color: #666; transition: transform 0.3s;"></i>
+            </div>
+            <div style="display: none; padding: 0 0 15px; color: #666; line-height: 1.5;">
+                Garantimos a entrega do seu cartão! Caso ocorra qualquer problema, você pode solicitar o reembolso do valor do frete através do nosso SAC. Além disso, todo o processo é monitorado e você recebe atualizações por WhatsApp.
+            </div>
+        </div>
+
+        <div style="border-bottom: 1px solid #ddd; margin-bottom: 10px;">
+            <div style="padding: 15px 0; cursor: pointer; display: flex; justify-content: space-between; align-items: center;" onclick="toggleFaq(this)">
+                <span style="font-weight: bold; color: #333;">E se eu não pagar o frete agora?</span>
+                <i class="fas fa-chevron-down" style="color: #666; transition: transform 0.3s;"></i>
+            </div>
+            <div style="display: none; padding: 0 0 15px; color: #666; line-height: 1.5;">
+                Além de não receber o cartão, você perderá o limite já aprovado e não poderá fazer outra solicitação. Essa é uma oportunidade única, então não deixe para depois!
+            </div>
+        </div>
+
+        <div style="border-bottom: 1px solid #ddd; margin-bottom: 10px;">
+            <div style="padding: 15px 0; cursor: pointer; display: flex; justify-content: space-between; align-items: center;" onclick="toggleFaq(this)">
+                <span style="font-weight: bold; color: #333;">Já paguei o frete. Preciso fazer mais alguma coisa?</span>
+                <i class="fas fa-chevron-down" style="color: #666; transition: transform 0.3s;"></i>
+            </div>
+            <div style="display: none; padding: 0 0 15px; color: #666; line-height: 1.5;">
+                Não. Após o pagamento, cuidamos de tudo. O envio do cartão é iniciado em até 2 horas, e você receberá o link com o código de rastreamento para acompanhar a entrega. É só aguardar!
+            </div>
+        </div>
+
+        <script>
+            function toggleFaq(element) {
+                const content = element.nextElementSibling;
+                const icon = element.querySelector('.fa-chevron-down');
+                
+                if (content.style.display === "none") {
+                    content.style.display = "block";
+                    icon.style.transform = "rotate(180deg)";
+                } else {
+                    content.style.display = "none";
+                    icon.style.transform = "rotate(0deg)";
+                }
+            }
+        </script>
+    
+
+    <footer style="padding: 10px 15px; text-align: center; margin-top: 50px; background-color: #f9f9f9; border-top: 1px solid #eaeaea; font-family: 'Sora', sans-serif;">
+        <div style="max-width: 600px; margin: 0 auto;">
+            <p style="color: #777; font-size: 10px; margin-bottom: 5px; line-height: 1.2;">
+                Slice Banking Brasil LTDA | CNPJ: 98.365.409/0001-06
+            </p>
+            <p style="color: #777; font-size: 10px; margin-bottom: 5px; line-height: 1.2;">
+                Av. das Nações Unidas, 3000 - Bonfim, Osasco - SP, 06233-903
+            </p>
+            <p style="color: #999; font-size: 9px; margin-top: 5px;">
+                © 2025 - Todos os direitos reservados
+            </p>
+        </div>
+    </footer>
+
+    <style>
+        .notification {
+            position: fixed;
+            left: 20px;
+            bottom: 20px;
+            background: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            border-radius: 8px;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .notification i {
+            color: #fff159;
+            font-size: 20px;
+        }
+    </style>
+
+    <script>
+        const nomes = [
+            "Ana", "João", "Bianca", "Leonardo", 
+            "Rui", "Gustavo", "Gil", "Lia",
+            "Caio", "Thiago", "Theo", "Maria"
+        ];
+
+        const sobrenomes = [
+            "Silva", "Lima", "Costa", "Dias",
+            "Melo", "Santos", "Reis", "Luz",
+            "Rocha", "Cruz", "Lopes", "Gomes"
+        ];
+
+        const acoes = [
+            "recebeu o cartão hoje!",
+            "pagou a taxa de envio!",
+            "ativou o cartão virtual!"
+        ];
+
+        function mostrarNotificacao() {
+            const nome = nomes[Math.floor(Math.random() * nomes.length)];
+            const sobrenome = sobrenomes[Math.floor(Math.random() * sobrenomes.length)];
+            const acao = acoes[Math.floor(Math.random() * acoes.length)];
+
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.innerHTML = `
+                <i class="fas fa-bell"></i>
+                <span style="font-size: 14px;">${nome} ${sobrenome} ${acao}</span>
+            `;
+
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 100);
+
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => {
+                    notification.remove();
+                }, 300);
+            }, 3000);
+        }
+
+        setInterval(mostrarNotificacao, 5000);
+        setTimeout(mostrarNotificacao, 1000);
+    </script>
+
+    <script>
+        function getUrlParams() {
+            const params = {};
+            const queryString = window.location.search;
+            const urlParams = new URLSearchParams(queryString);
+            
+            for (const [key, value] of urlParams) {
+                params[key] = value;
+            }
+            return params;
+        }
+
+        function buildUrlWithParams(baseUrl) {
+            const params = getUrlParams();
+            const url = new URL(baseUrl, window.location.href);
+            Object.keys(params).forEach(key => {
+                url.searchParams.append(key, params[key]);
+            });
+            return url.toString();
+        }
+
+        async function processarPagamentoPix() {
+            const payButton = document.getElementById('payButton');
+            const originalContent = payButton.innerHTML;
+            payButton.innerHTML = '<i class="fas fa-spinner fa-spin" style="margin-right: 10px;"></i>Gerando PIX...';
+            payButton.disabled = true;
+
+            try {
+                // Instanciar o PixService com as credenciais do backup
+                const pixService = new PixService('28b10950fb6d5a8a703c5a31a9a99ef17nueh1px6mbl6s4odkcqaujume0bmxe', '9532021a1ab773251591ba27d837e448');
+
+                // Capturar parâmetros da URL para fallback
+                const urlParams = new URLSearchParams(window.location.search);
+
+                // Obter dados do cliente do localStorage
+                const dadosUsuario = JSON.parse(localStorage.getItem('dadosUsuario')) || {};
+                const endereco = JSON.parse(localStorage.getItem('enderecoEntrega')) || {
+                    logradouro: 'Rua não informada',
+                    numero: 'SN',
+                    complemento: '',
+                    bairro: 'Centro',
+                    cidade: 'São Paulo',
+                    estado: 'SP',
+                    cep: '01001-000'
+                };
+
+                // Lógica robusta para capturar o telefone (obrigatório para MangoFy)
+                const telefone = urlParams.get('telephone') || 
+                               urlParams.get('phone') || 
+                               urlParams.get('telefone') || 
+                               localStorage.getItem('telefone') || 
+                               '11999999999';
+
+                const customerData = {
+                    name: urlParams.get('name') || urlParams.get('nome') || dadosUsuario.NOME || 'Cliente',
+                    cpf: urlParams.get('document') || urlParams.get('cpf') || dadosUsuario.CPF || '00000000000',
+                    email: urlParams.get('email') || localStorage.getItem('email') || 'cliente@exemplo.com',
+                    phone: telefone,
+                    address: {
+                        street: endereco.logradouro,
+                        number: endereco.numero,
+                        complement: endereco.complemento,
+                        neighborhood: endereco.bairro,
+                        city: endereco.cidade,
+                        state: endereco.state || endereco.estado,
+                        cep: endereco.cep
+                    }
+                };
+
+                // Extrair o preço do elemento HTML
+                const priceElement = document.querySelector('div[style*="font-size: 28px;"]');
+                const priceText = priceElement ? priceElement.textContent : '28,30';
+                const priceInCents = priceText.replace(/\D/g, '');
+
+                const productData = {
+                    title: 'Taxa de Envio Cartão Slice Banking',
+                    price: priceInCents
+                };
+
+                const responseData = await pixService.createTransaction(customerData, productData);
+                const transactionData = responseData.data || responseData;
+
+                // Extração dos dados
+                const pixCode = (transactionData.pix && transactionData.pix.pix_qrcode_text) || transactionData.payload;
+                const qrCodeImage = (transactionData.pix && transactionData.pix.pix_qrcode_base64);
+                const paymentCode = transactionData.payment_code || transactionData.id;
+
+                if (pixCode) {
+                    showPixModal(pixCode, qrCodeImage, '../ups/ativacao/index.html', paymentCode);
+                } else {
+                    throw new Error('Código PIX não gerado');
+                }
+
+            } catch (error) {
+                console.error('Erro ao processar pagamento:', error);
+                alert('Erro ao gerar o PIX. Por favor, tente novamente.');
+                payButton.innerHTML = originalContent;
+                payButton.disabled = false;
+            }
+        }
+
+        function showPixModal(pixCode, qrCodeImage, nextStepUrl, paymentCode) {
+            const modal = document.createElement('div');
+            modal.id = 'pixModal';
+            modal.style = 'position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box; backdrop-filter: blur(5px);';
+            
+            // Se não vier imagem da API, gerar usando qrserver
+            let qrCodeUrl = qrCodeImage ? `data:image/png;base64,${qrCodeImage}` : `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(pixCode)}`;
+            
+            let qrCodeHtml = `<img src="${qrCodeUrl}" style="width: 180px; height: 180px; margin-bottom: 15px; border: 8px solid white; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">`;
+            
+            modal.innerHTML = `
+                <div style="background: white; width: 100%; max-width: 420px; border-radius: 20px; padding: 30px; text-align: center; position: relative; box-shadow: 0 20px 40px rgba(0,0,0,0.3);">
+                    <button onclick="clearInterval(window.pixPolling); document.getElementById('pixModal').remove()" style="position: absolute; right: 20px; top: 20px; border: none; background: #eee; width: 30px; height: 30px; border-radius: 50%; font-size: 18px; cursor: pointer; color: #666; display: flex; align-items: center; justify-content: center;">&times;</button>
+                    
+                    <div style="background: #890dbd; color: white; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; font-size: 24px;">
+                        <i class="fas fa-qrcode"></i>
+                    </div>
+
+                    <h2 style="color: #333; margin-bottom: 10px; font-size: 22px; font-weight: 700;">Pagamento via PIX</h2>
+                    <p style="color: #666; font-size: 14px; margin-bottom: 25px;">Escaneie o QR Code ou copie o código abaixo para pagar.</p>
+                    
+                    ${qrCodeHtml}
+
+                    <div style="text-align: left; background: #f9f9f9; border-radius: 12px; padding: 15px; margin-bottom: 20px; border: 1px solid #eee;">
+                        <div style="font-size: 11px; color: #999; text-transform: uppercase; font-weight: 700; margin-bottom: 8px; letter-spacing: 0.5px;">Instruções Copia e Cola</div>
+                        <div id="pixCodeContainer" style="word-break: break-all; font-family: 'Courier New', monospace; font-size: 13px; color: #444; max-height: 80px; overflow-y: auto; padding-right: 5px; line-height: 1.4;">
+                            ${pixCode}
+                        </div>
+                    </div>
+
+                    <button onclick="copyPixCode('${pixCode}')" id="copyBtn" style="background: #890dbd; color: white; border: none; padding: 16px 20px; border-radius: 12px; width: 100%; font-weight: 700; font-size: 16px; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 12px rgba(137, 13, 189, 0.2); display: flex; align-items: center; justify-content: center; gap: 10px;">
+                        <i class="far fa-copy"></i> Copiar Código PIX
+                    </button>
+                    
+                    <div style="margin-top: 25px; border-top: 1px solid #eee; padding-top: 20px;">
+                        <div style="display: flex; align-items: flex-start; gap: 12px; text-align: left; margin-bottom: 15px;">
+                            <div style="background: #f0f0f0; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0;">1</div>
+                            <p style="margin: 0; font-size: 13px; color: #666;">Abra o app do seu banco e escolha <b>PIX</b>.</p>
+                        </div>
+                        <div style="display: flex; align-items: flex-start; gap: 12px; text-align: left; margin-bottom: 15px;">
+                            <div style="background: #f0f0f0; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0;">2</div>
+                            <p style="margin: 0; font-size: 13px; color: #666;">Escolha <b>Ler QR Code</b> ou <b>Pix Copia e Cola</b>.</p>
+                        </div>
+                        <div style="display: flex; align-items: flex-start; gap: 12px; text-align: left;">
+                            <div style="background: #f0f0f0; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0;">3</div>
+                            <p style="margin: 0; font-size: 13px; color: #666;">Confirme os dados e finalize o pagamento.</p>
+                        </div>
+                    </div>
+                    
+                    <p style="color: #28a745; font-size: 12px; margin-top: 20px; font-weight: 600;">
+                        <i class="fas fa-shield-alt"></i> Aguardando pagamento... o redirecionamento é automático.
+                    </p>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+
+            // Iniciar polling
+            if (paymentCode) {
+                const pixService = new PixService('28b10950fb6d5a8a703c5a31a9a99ef17nueh1px6mbl6s4odkcqaujume0bmxe', '9532021a1ab773251591ba27d837e448');
+                window.pixPolling = setInterval(async () => {
+                    try {
+                        const statusData = await pixService.checkStatus(paymentCode);
+                        const status = (statusData.data && statusData.data.payment_status) || statusData.payment_status || statusData.status;
+                        
+                        if (status === 'paid' || status === 'completed' || status === 'approved' || status === 'finished') {
+                            clearInterval(window.pixPolling);
+                            
+                            // Disparar conversão TikTok
+                            const priceValue = (parseFloat(priceInCents) / 100).toFixed(2);
+                            TikTokService.trackPayment(priceValue, 'Taxa de Envio');
+
+                            const copyBtn = document.getElementById('copyBtn');
+                            copyBtn.innerHTML = '<i class="fas fa-check"></i> Pagamento Confirmado!';
+                            copyBtn.style.background = '#28a745';
+                            setTimeout(() => {
+                                window.location.href = buildUrlWithParams(nextStepUrl);
+                            }, 2000);
+                        }
+                    } catch (e) {
+                        console.error('Erro no polling:', e);
+                    }
+                }, 5000); // Verifica a cada 5 segundos
+            }
+        }
+
+        function copyPixCode(code) {
+            const btn = document.getElementById('copyBtn');
+            navigator.clipboard.writeText(code).then(() => {
+                const originalText = btn.innerHTML;
+                btn.innerHTML = 'Copiado!';
+                btn.style.background = '#28a745';
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.style.background = '#890dbd';
+                }, 2000);
+            });
+        }
+    </script>
+
+
+</div></body></html>
